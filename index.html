@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1b3f">
+<meta name="description" content="Tableau interactif de progression PHY321.">
+<title>PHY321 — Application de progression</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="eyebrow"><span class="eyebrow-dot"></span>PHY321 · Plan de rattrapage intensif</div>
+      <h1>Mon tableau de progression</h1>
+      <p>Deux jours pour préparer l'évaluation partielle du chapitre 4. Coche chaque objectif uniquement lorsque tu l'as réellement atteint, idéalement en réussissant un exercice sans aide.</p>
+      <button id="installBtn" class="install-btn" type="button">＋ Installer sur l’écran d’accueil</button>
+      <p class="install-help" id="installHelp">Installe le tableau pour le retrouver facilement depuis ton écran d’accueil. L’installation est proposée lorsque ton navigateur le permet.</p>
+    </div>
+    <div class="ring-card" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 120 120"><circle class="ring-track" cx="60" cy="60" r="52"/><circle class="ring-value" id="ringValue" cx="60" cy="60" r="52"/></svg>
+      <div class="ring-label"><strong id="ringPercent">0 %</strong><span>accompli</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="summary" aria-label="Progression générale">
+    <div class="stat"><span class="stat-icon">✓</span><strong id="doneCount">0 / 25</strong><span>Objectifs validés</span></div>
+    <div class="stat"><span class="stat-icon">%</span><strong id="percent">0 %</strong><span>Progression totale</span></div>
+    <div class="stat"><span class="stat-icon">1</span><strong id="dayCount">Jour 1 : 0 %</strong><span id="dayLabel">Progression du premier jour</span></div>
+    <div class="stat"><span class="stat-icon">2</span><strong id="day2Count">Jour 2 : 0 %</strong><span>Progression du deuxième jour</span></div>
+  </section>
+  <div class="progress-sticky">
+    <div class="progress-shell" role="progressbar" aria-label="Progression totale" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="progressbar"></div></div>
+  </div>
+
+  <section class="session" data-day="1">
+    <header class="session-head">
+      <span class="day-badge">J1</span>
+      <div class="session-title"><h2>Jour 1 — Construire les fondations</h2><p class="sub">Vague 1 · 2 heures · Comprendre les outils et les états à plusieurs qubits</p></div>
+      <span class="pill">2 h</span>
+    </header>
+    <div class="wave">
+      <div class="wave-head"><div><h3><span class="wave-num">1</span>Vague 1 — Fondations mathématiques</h3></div></div>
+      <div class="timer-panel" data-timer data-minutes="120" data-label="Jour 1 · Vague 1">
+        <div class="timer-top"><strong>⏱ Chronomètre de séance</strong><span class="timer-display">02:00:00</span></div>
+        <div class="timer-actions"><button type="button" class="primary timer-start">Démarrer</button><button type="button" class="secondary timer-pause" disabled>Pause</button><button type="button" class="secondary timer-reset">Réinitialiser</button></div>
+        <div class="reminder-row"><label>Rappel à l’heure prévue <input class="reminder-time" type="datetime-local"></label><button type="button" class="secondary reminder-set">Programmer</button></div>
+        <small class="timer-status" aria-live="polite">Durée prévue : 2 h. Tu peux mettre en pause pendant une interruption.</small>
+      </div>
+      <div class="tasks">
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Revoir les nombres complexes utiles</b><small>Module, conjugué et multiplication de nombres complexes.</small><span class="tag">30 min · Prérequis</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Comprendre la notation de Dirac</b><small>Identifier les kets |0⟩, |1⟩, les bras et les amplitudes d'un état.</small><span class="tag">30 min · Prérequis</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Comprendre la superposition et la normalisation</b><small>Vérifier qu'un état est normalisé et relier amplitudes et probabilités.</small><span class="tag">Inclus dans les 30 min précédentes</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Calculer un produit tensoriel</b><small>Construire |00⟩, |01⟩, |10⟩ et |11⟩ à partir de deux qubits.</small><span class="tag">40 min · TD 4.1.2</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Comprendre la dimension de l'espace à plusieurs qubits</b><small>Retrouver la dimension 2ⁿ et le nombre d'amplitudes.</small><span class="tag">TD 4.1.2</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Distinguer état séparable et état intriqué</b><small>Comprendre si un état peut s'écrire comme |ψA⟩ ⊗ |ψB⟩.</small><span class="tag">40 min · TD 4.2.5</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Appliquer le critère de factorisation</b><small>Tester αδ = βγ pour un état à deux qubits.</small><span class="tag">TD 4.2.5</span></span></label>
+      </div>
+      <div class="session-foot"><span class="foot-icon" aria-hidden="true">💡</span><p>Fin de vague : expliquer avec tes propres mots ce qui distingue un produit de deux états d'un état intriqué.</p></div>
+    </div>
+    <div class="wave">
+      <div class="wave-head"><div><h3><span class="wave-num">2</span>Vague 2 — Intrication et calculs</h3><p class="sub">3 heures · Passer des notions aux exercices</p></div><span class="pill">3 h</span></div>
+      <div class="timer-panel" data-timer data-minutes="180" data-label="Jour 1 · Vague 2">
+        <div class="timer-top"><strong>⏱ Chronomètre de séance</strong><span class="timer-display">03:00:00</span></div>
+        <div class="timer-actions"><button type="button" class="primary timer-start">Démarrer</button><button type="button" class="secondary timer-pause" disabled>Pause</button><button type="button" class="secondary timer-reset">Réinitialiser</button></div>
+        <div class="reminder-row"><label>Rappel à l’heure prévue <input class="reminder-time" type="datetime-local"></label><button type="button" class="secondary reminder-set">Programmer</button></div>
+        <small class="timer-status" aria-live="polite">Durée prévue : 3 h. Tu peux mettre en pause pendant une interruption.</small>
+      </div>
+      <div class="tasks">
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Connaître les quatre états de Bell</b><small>Écrire les quatre états et identifier leurs structures.</small><span class="tag">45 min · TD 4.2.6</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Déterminer les corrélations des états de Bell</b><small>Prévoir le résultat de Bob selon le résultat d'Alice dans la base considérée.</small><span class="tag">TD 4.2.6</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Construire une matrice densité</b><small>Calculer ρ = |ψ⟩⟨ψ| pour un état pur simple.</small><span class="tag">45 min · TD 4.4</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Distinguer état pur et état mixte</b><small>Comprendre la différence entre superposition et mélange statistique.</small><span class="tag">TD 4.4 et 4.6.5</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Calculer une trace partielle simple</b><small>Obtenir l'état réduit d'un sous-système à partir de l'état global.</small><span class="tag">45 min · TD 4.4.3</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Interpréter l'état réduit d'un état de Bell</b><small>Comprendre pourquoi un état global pur peut avoir des états réduits mixtes.</small><span class="tag">TD 4.4.3</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Réussir une courte interrogation sans support</b><small>Refaire au moins un exercice sur le produit tensoriel, un sur l'intrication et un sur la trace partielle.</small><span class="tag">35 min · Autonomie</span></span></label>
+      </div>
+      <div class="session-foot"><span class="foot-icon" aria-hidden="true">💡</span><p>Fin de journée : note les trois erreurs qui t'ont le plus gêné et les notions à reprendre demain.</p></div>
+    </div>
+  </section>
+
+  <section class="session" data-day="2">
+    <header class="session-head">
+      <span class="day-badge">J2</span>
+      <div class="session-title"><h2>Jour 2 — Se préparer à l'évaluation</h2><p class="sub">Vague 1 · 2 heures · Consolider et compléter les notions</p></div>
+      <span class="pill">2 h</span>
+    </header>
+    <div class="wave">
+      <div class="wave-head"><div><h3><span class="wave-num">1</span>Vague 1 — Consolidation</h3></div></div>
+      <div class="timer-panel" data-timer data-minutes="120" data-label="Jour 2 · Vague 1">
+        <div class="timer-top"><strong>⏱ Chronomètre de séance</strong><span class="timer-display">02:00:00</span></div>
+        <div class="timer-actions"><button type="button" class="primary timer-start">Démarrer</button><button type="button" class="secondary timer-pause" disabled>Pause</button><button type="button" class="secondary timer-reset">Réinitialiser</button></div>
+        <div class="reminder-row"><label>Rappel à l’heure prévue <input class="reminder-time" type="datetime-local"></label><button type="button" class="secondary reminder-set">Programmer</button></div>
+        <small class="timer-status" aria-live="polite">Durée prévue : 2 h. Tu peux mettre en pause pendant une interruption.</small>
+      </div>
+      <div class="tasks">
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Reconstituer les bases sans regarder le cours</b><small>Notation de Dirac, produit tensoriel, factorisation et états de Bell.</small><span class="tag">35 min · Rappel actif</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Refaire un calcul de matrice densité</b><small>Construire la matrice à partir d'un vecteur d'état.</small><span class="tag">40 min · Calcul</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Refaire un calcul de trace partielle</b><small>Calculer un état réduit et vérifier sa trace.</small><span class="tag">Inclus dans la séquence de calcul</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Comprendre l'entropie de von Neumann</b><small>Identifier ce qu'elle mesure et traiter un cas simple du TD.</small><span class="tag">Notion complémentaire</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Appliquer la porte Hadamard</b><small>Calculer son action sur |0⟩ et |1⟩, puis sur un état simple.</small><span class="tag">35 min · TD 4.6.3</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Appliquer la porte CNOT</b><small>Identifier le qubit de contrôle et le qubit cible, puis calculer l'état final.</small><span class="tag">TD 4.6.3</span></span></label>
+      </div>
+      <div class="session-foot"><span class="foot-icon" aria-hidden="true">💡</span><p>Ne cherche pas à mémoriser mécaniquement : vérifie que tu sais refaire chaque transformation.</p></div>
+    </div>
+    <div class="wave">
+      <div class="wave-head"><div><h3><span class="wave-num">2</span>Vague 2 — Simulation d'évaluation</h3><p class="sub">3 heures · Travailler sans assistance puis corriger</p></div><span class="pill">3 h</span></div>
+      <div class="timer-panel" data-timer data-minutes="180" data-label="Jour 2 · Vague 2">
+        <div class="timer-top"><strong>⏱ Chronomètre de séance</strong><span class="timer-display">03:00:00</span></div>
+        <div class="timer-actions"><button type="button" class="primary timer-start">Démarrer</button><button type="button" class="secondary timer-pause" disabled>Pause</button><button type="button" class="secondary timer-reset">Réinitialiser</button></div>
+        <div class="reminder-row"><label>Rappel à l’heure prévue <input class="reminder-time" type="datetime-local"></label><button type="button" class="secondary reminder-set">Programmer</button></div>
+        <small class="timer-status" aria-live="polite">Durée prévue : 3 h. Tu peux mettre en pause pendant une interruption.</small>
+      </div>
+      <div class="tasks">
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Passer une épreuve blanche de 60 minutes</b><small>Résoudre des exercices mélangés du TD, sans notes ni indices.</small><span class="tag">60 min · Conditions d'examen</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Corriger et classer mes erreurs</b><small>Distinguer erreurs de compréhension, de méthode et de calcul.</small><span class="tag">45 min · Analyse</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Refaire les exercices correspondant à mes lacunes</b><small>Reprendre les étapes sans recopier la correction.</small><span class="tag">45 min · Remédiation</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Réussir un test final sans assistance</b><small>Résoudre de nouveaux exercices ciblés sur les points faibles.</small><span class="tag">30 min · Validation</span></span></label>
+        <label class="task"><input type="checkbox"><span class="check" aria-hidden="true"></span><span><b>Réciter et expliquer les méthodes essentielles</b><small>Définitions, formules, conditions d'application et interprétations physiques.</small><span class="tag">Bilan final</span></span></label>
+      </div>
+      <div class="session-foot"><span class="foot-icon" aria-hidden="true">💡</span><p>Dernière règle : ne coche pas un objectif parce que tu as compris une correction. Coche-le lorsque tu sais refaire la démarche seul.</p></div>
+    </div>
+  </section>
+
+  <section class="note">
+    <h3>Règles d'utilisation</h3>
+    <p>Les cases cochées sont sauvegardées automatiquement dans ce navigateur sur cet appareil. Tu peux fermer la page et revenir plus tard. Si tu ouvres le fichier sur un autre appareil ou navigateur, la progression ne sera pas automatiquement transférée.</p>
+    <div class="actions">
+      <button type="button" class="primary" onclick="window.print()">Imprimer / enregistrer en PDF</button>
+      <button type="button" class="secondary" onclick="resetProgress()">Réinitialiser la progression</button>
+    </div>
+  </section>
+  <footer>PHY321 · Rattrapage accéléré · Avancer avec méthode, valider en autonomie.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
